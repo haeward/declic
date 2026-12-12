@@ -6,11 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
+### Added
+
+- **`leetcode.cn` Solution Videos**: Native 16:9 HD cover cards and isolated inline playback for embedded solution videos on `leetcode.cn`, including members-only lock states.
+
 ### Changed
 
-- Upgraded the MyGo desktop UI framework and packaging toolchain from `v0.7.4` to `v0.10.0`, bringing improved CJK Markdown autolink/emphasis handling, CJK editor auto-pairing and line wrapping, popup boundary clamping, and macOS APFS DMG fallback support.
-- Scoped `Esc` dismissal in the sign-in flow to the site-picker dialog so unhandled `Esc` presses inside the official login WebView do not close sign-in prematurely.
-- Preserved per-line endings when saving local drafts (`editor.Buffer.Snapshot().WriteTo`) and added serialized best-effort synchronous draft and preference flushing when the OS ends the user session (`QuitEvent.SessionEnding`).
+- **Inline Video Player**: Upgraded embedded Editorial and Solution videos to a clean 16:9 rounded player without footer bars or letterboxing, with background pre-warming, pause-on-tab-switch instead of reloading, and automatic omission of empty or Premium-only video sections.
+- **`leetcode.cn` Workspace**: Hid the unused `Editorial` tab on `leetcode.cn` to match the official site (official editorials remain available under `Solutions`).
+- **Desktop UI & CJK Editing**: Upgraded the native UI framework (`MyGo v0.10.0`), improving CJK Markdown rendering, CJK bracket/quote auto-pairing and soft line wrapping in the code editor, and popover boundary positioning.
+
+### Fixed
+
+- **Sign-In & Session Reliability**: Prevented `Esc` inside the official sign-in page from accidentally closing the login window mid-flow (while keeping `Esc` for the site picker and `⌘W` / `Ctrl+W` for both), and improved draft and preference saving when the OS logs out or shuts down.
+- **Editor & Code Formatting**: Preserved existing CRLF and CR line endings when saving local drafts, and fixed code formatting for C++ digit separators, Rust lifetimes, and escaped backticks.
+- **Descriptions, Math & Mermaid**: Fixed edge cases in TeX math rendering (UTF-8 characters, leading decimals, and `\binom`), Mermaid sequence diagram aliases and `LR` layout alignment, and HTML/Markdown media handling.
+- **Navigation, Modals & Caches**: Prevented keyboard problem-list navigation from firing behind open modals, fixed startup restoration checks for Premium problems, raised the judge response size limit for large outputs, and ensured `Clear caches` also clears in-memory article, image, slide, and Playground caches.
 
 ## [0.1.0] - 2026-11-22
 
@@ -34,5 +47,6 @@ First public preview release of Declic for macOS 14.0+ (Apple Silicon & Intel).
 - Verified primarily on macOS 14.0+; Windows and Linux prebuilt installers are planned after native runtime validation.
 - macOS preview `.dmg` packages are ad-hoc signed and not notarized; clear `com.apple.quarantine` once after moving `Declic.app` to `/Applications`.
 
-[Unreleased]: https://github.com/haeward/declic/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/haeward/declic/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/haeward/declic/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/haeward/declic/releases/tag/v0.1.0
